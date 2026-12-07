@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioCiclo - Plataforma Horta Tech SESI SENAI</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+      background-color: #f1f5f3; 
+      margin: 0; 
+      padding: 0; 
+      color: #1e293b; 
+    }
+    
+    /* Header Principal */
+    header { 
+      background-color: #144027; 
+      color: white; 
+      padding: 18px 40px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    header h1 { 
+      margin: 0; 
+      font-size: 24px; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      font-weight: 800; 
+      letter-spacing: -0.5px;
+    }
+
+    header h1 svg {
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.4));
+    }
+
+    .badge-verde {
+      font-size: 11px; 
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+      padding: 4px 10px; 
+      border-radius: 20px; 
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+    
+    .header-logos { display: flex; align-items: center; gap: 15px; }
+    
+    .badge-sesi-senai { 
+      background: #ffffff; 
+      color: #002b49; 
+      padding: 6px 14px; 
+      border-radius: 6px; 
+      font-weight: 800; 
+      font-size: 13px; 
+      letter-spacing: -0.3px; 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15); 
+    }
+
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+    
+    nav ul li a { 
+      color: #e2e8f0; 
+      text-decoration: none; 
+      font-weight: 600; 
+      font-size: 13px; 
+      padding: 10px 18px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      transition: all 0.25s ease; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 6px; 
+    }
+
+    nav ul li a.active, nav ul li a:hover { 
+      background-color: rgba(255, 255, 255, 0.15); 
+      color: #ffffff; 
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Layouts Expandidos para Usar Melhor a Tela */
+    .container { max-width: 1400px; margin: 30px auto; padding: 0 24px; display: grid; grid-template-columns: 320px 1fr; gap: 28px; }
+    .container-full { max-width: 1400px; margin: 30px auto; padding: 0 24px; }
+
+    .sidebar { 
+      background: white; 
+      padding: 24px; 
+      border-radius: 16px; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04); 
+      height: fit-content; 
+      border: 1px solid #e2e8f0; 
+    }
+
+    .sidebar h3 { 
+      margin-top: 0; 
+      color: #16472b; 
+      border-bottom: 2px solid #f1f5f9; 
+      padding-bottom: 12px; 
+      font-size: 17px; 
+      font-weight: 700; 
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; }
+    
+    .form-group select, .form-group input, .form-group textarea { 
+      width: 100%; 
+      padding: 12px; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 8px; 
+      box-sizing: border-box; 
+      font-size: 13px; 
+      font-family: inherit; 
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+    }
+
+    .form-group select:focus, .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .btn-cadastrar { 
+      margin-top: 10px; 
+      background: linear-gradient(135deg, #16472b 0%, #0f3820 100%); 
+      color: white; 
+      border: none; 
+      width: 100%; 
+      padding: 13px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 700; 
+      font-size: 14px; 
+      transition: all 0.2s ease; 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 8px; 
+      box-shadow: 0 4px 12px rgba(22, 71, 43, 0.25);
+    }
+
+    .btn-cadastrar:hover { 
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(22, 71, 43, 0.35);
+    }
+
+    .btn-secundario { 
+      background-color: #ffffff; 
+      border: 1px solid #16472b; 
+      color: #16472b; 
+      width: 100%; 
+      padding: 10px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 700; 
+      font-size: 13px; 
+      transition: 0.2s; 
+      margin-top: 8px; 
+    }
+
+    .btn-secundario:hover { background-color: #f0fdf4; }
+
+    .btn-atualizar { 
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+      color: white; 
+      border: none; 
+      width: 100%; 
+      padding: 11px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 700; 
+      font-size: 13px; 
+      margin-top: 10px; 
+      transition: 0.2s; 
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-atualizar:hover { opacity: 0.95; transform: translateY(-1px); }
+
+    .aba-conteudo { display: none; }
+    .aba-conteudo.ativa { display: block; }
+
+    /* Hero Banner Imponente */
+    .hero-banner { 
+      background: linear-gradient(135deg, #0b2e1a 0%, #16472b 55%, #113822 100%); 
+      color: white; 
+      padding: 50px 55px; 
+      border-radius: 20px; 
+      margin-bottom: 35px; 
+      box-shadow: 0 12px 35px rgba(11, 46, 26, 0.22); 
+      position: relative; 
+      overflow: hidden; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%; right: -20%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text { flex: 1; z-index: 2; }
+    
+    .hero-banner h2 { 
+      margin: 0 0 14px 0; 
+      font-size: 38px; 
+      font-weight: 800; 
+      letter-spacing: -0.8px; 
+      line-height: 1.15; 
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-banner p { 
+      margin: 0 0 26px 0; 
+      font-size: 16px; 
+      color: #e2e8f0; 
+      max-width: 820px; 
+      line-height: 1.65; 
+    }
+    
+    .hero-badges { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    
+    .hero-tag { 
+      background: rgba(255, 255, 255, 0.1); 
+      border: 1px solid rgba(255, 255, 255, 0.18); 
+      padding: 7px 16px; 
+      border-radius: 30px; 
+      font-size: 12px; 
+      font-weight: 600; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px; 
+      backdrop-filter: blur(8px); 
+      color: #f8fafc;
+    }
+
+    .hero-illustration { 
+      width: 220px; 
+      height: 220px; 
+      flex-shrink: 0; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      z-index: 2; 
+    }
+
+    .hero-illustration svg { 
+      width: 100%; 
+      height: 100%; 
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.3)); 
+    }
+
+    /* Seções e Titulos da Home */
+    .secao-titulo { 
+      color: #16472b; 
+      font-size: 22px; 
+      font-weight: 800; 
+      margin-bottom: 20px; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      letter-spacing: -0.3px;
+    }
+
+    .secao-titulo svg { fill: #16472b; width: 24px; height: 24px; }
+
+    .grid-apresentacao { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); 
+      gap: 24px; 
+      margin-bottom: 40px; 
+    }
+
+    .card-pilares { 
+      background: white; 
+      padding: 30px; 
+      border-radius: 16px; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+      border: 1px solid #e2e8f0; 
+      transition: all 0.25s ease; 
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-pilares:hover { 
+      transform: translateY(-4px); 
+      box-shadow: 0 12px 30px rgba(22, 71, 43, 0.1); 
+      border-color: #10b981;
+    }
+
+    .card-pilares .icone-box { 
+      width: 58px; 
+      height: 58px; 
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); 
+      border-radius: 14px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      margin-bottom: 18px; 
+      color: #16472b; 
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.12);
+    }
+
+    .card-pilares h3 { margin: 0 0 10px 0; color: #16472b; font-size: 18px; font-weight: 700; }
+    .card-pilares p { font-size: 14px; color: #64748b; line-height: 1.6; margin: 0; }
+
+    .grid-atalhos { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
+      gap: 20px; 
+    }
+
+    .btn-atalho-card { 
+      background: white; 
+      border: 1px solid #e2e8f0; 
+      padding: 26px 20px; 
+      border-radius: 16px; 
+      text-align: center; 
+      cursor: pointer; 
+      transition: all 0.25s ease; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02); 
+    }
+
+    .btn-atalho-card:hover { 
+      border-color: #10b981; 
+      transform: translateY(-4px); 
+      box-shadow: 0 10px 25px rgba(22, 71, 43, 0.12); 
+    }
+
+    .btn-atalho-card .box-icone-atalho { 
+      width: 52px; 
+      height: 52px; 
+      background: #f0fdf4; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      margin: 0 auto 14px auto; 
+      color: #16472b; 
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+
+    .btn-atalho-card h4 { margin: 0 0 6px 0; color: #16472b; font-size: 15px; font-weight: 700; }
+    .btn-atalho-card span { font-size: 12px; color: #64748b; display: block; line-height: 1.4; }
+
+    /* Calendário */
+    .calendar-card { background: white; padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 28px; border: 1px solid #e2e8f0; }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .calendar-header h2 { margin: 0; color: #16472b; font-size: 19px; text-transform: uppercase; font-weight: 800; letter-spacing: -0.3px; }
+    
+    .calendar-nav-btn { 
+      background: #f1f5f9; 
+      border: none; 
+      color: #16472b; 
+      padding: 8px 16px; 
+      border-radius: 8px; 
+      font-weight: 700; 
+      cursor: pointer; 
+      font-size: 12px; 
+      transition: all 0.2s;
+    }
+
+    .calendar-nav-btn:hover { background: #16472b; color: white; }
+
+    .grid-calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+    .dia-semana { font-weight: 800; padding: 8px 0; background: #f1f5f9; color: #16472b; border-radius: 6px; font-size: 12px; }
+    
+    .celula-dia { 
+      background: #fafafa; 
+      border: 1px solid #e2e8f0; 
+      min-height: 90px; 
+      border-radius: 8px; 
+      padding: 6px; 
+      font-size: 11px; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: flex-start; 
+      justify-content: flex-start; 
+    }
+
+    .celula-dia .numero-dia { font-weight: 800; margin-bottom: 4px; color: #64748b; }
+    .celula-dia.hoje { border: 2px solid #10b981; background: #f0fdf4; }
+    
+    .evento-tag { 
+      background: #dcfce7; 
+      color: #14532d; 
+      border-left: 3px solid #16a34a; 
+      padding: 4px 6px; 
+      border-radius: 4px; 
+      font-size: 10px; 
+      text-align: left; 
+      width: 90%; 
+      margin-top: 3px; 
+      font-weight: 700; 
+    }
+
+    /* Playlist */
+    .yt-playlist-container { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; margin-bottom: 28px; }
+    .yt-header { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color: white; padding: 24px; display: flex; gap: 24px; align-items: center; }
+    .yt-banner { width: 150px; height: 85px; background: #16472b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); color: white; }
+    .yt-info h2 { margin: 0 0 4px 0; font-size: 20px; font-weight: 800; }
+    .yt-info p { margin: 0 0 8px 0; font-size: 13px; color: #94a3b8; }
+    .yt-stats { font-size: 12px; color: #64748b; margin-bottom: 12px; }
+    .btn-play-all { background: white; color: black; border: none; padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+    
+    .yt-list { padding: 8px 0; }
+    .yt-item { display: flex; gap: 16px; padding: 14px 24px; border-bottom: 1px solid #f1f5f9; align-items: center; }
+    .yt-thumb { width: 110px; height: 62px; background: #16472b; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; position: relative; flex-shrink: 0; }
+    .yt-duration { position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.8); color: white; font-size: 9px; padding: 1px 5px; border-radius: 3px; font-weight: 600; }
+    .yt-details h4 { margin: 0 0 4px 0; font-size: 14px; color: #0f172a; font-weight: 700; }
+    .yt-details p { margin: 0; font-size: 12px; color: #64748b; }
+
+    /* Aba Cultivos Ativos & Pesquisa */
+    .cultivos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    
+    .card-cultivo-ativo { 
+      background: white; 
+      border-radius: 16px; 
+      border: 1px solid #e2e8f0; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+      padding: 24px; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: space-between; 
+    }
+
+    .cultivo-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; }
+    .cultivo-icone { font-size: 30px; background: #f0fdf4; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #16472b; }
+    .cultivo-info h3 { margin: 0; color: #16472b; font-size: 17px; font-weight: 800; }
+    .cultivo-info span { font-size: 12px; color: #64748b; }
+    .cultivo-detalhes p { margin: 5px 0; font-size: 13px; color: #334155; }
+    
+    .btn-dar-baixa { 
+      background: #ef4444; 
+      color: white; 
+      border: none; 
+      padding: 10px 14px; 
+      border-radius: 8px; 
+      font-weight: 700; 
+      cursor: pointer; 
+      width: 100%; 
+      margin-top: 8px; 
+      font-size: 13px; 
+      transition: 0.2s; 
+    }
+
+    .btn-dar-baixa:hover { background: #dc2626; }
+
+    /* Card de Histórico */
+    .card-historico { background: white; padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-top: 28px; border: 1px solid #e2e8f0; }
+    .card-header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 12px; }
+    .card-header-flex h3 { margin: 0; color: #16472b; font-size: 17px; font-weight: 800; }
+    .item-historico { padding: 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+
+    /* Caixas Expansíveis (Aba Dados) */
+    .secao-dados-container { display: flex; flex-direction: column; gap: 18px; }
+    .card-expansivel { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); overflow: hidden; border: 1px solid #e2e8f0; }
+    .cabecalho-expansivel { padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; transition: background 0.2s; }
+    .cabecalho-expansivel:hover { background: #f8fafc; }
+    .cabecalho-expansivel h3 { margin: 0; color: #16472b; font-size: 18px; display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .seta-icone { font-size: 14px; color: #16472b; transition: transform 0.3s ease; font-weight: bold; }
+    .card-expansivel.aberto .seta-icone { transform: rotate(180deg); }
+    
+    .conteudo-expansivel { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease; padding: 0 28px; background: #fafafa; }
+    .card-expansivel.aberto .conteudo-expansivel { max-height: 380px; padding: 24px 28px; border-top: 1px solid #f1f5f9; }
+    
+    .grid-sensores { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .sensor-box { background: white; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center; }
+    .sensor-box span { font-size: 12px; color: #64748b; display: block; font-weight: 600; }
+    .sensor-box strong { font-size: 24px; color: #16472b; margin-top: 6px; display: block; font-weight: 800; }
+
+    /* Modais */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: none; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(4px); }
+    .modal-content { background: white; padding: 30px; border-radius: 16px; width: 480px; max-width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 18px; }
+    .modal-header h3 { margin: 0; color: #16472b; font-size: 18px; font-weight: 800; }
+    .btn-fechar { background: none; border: none; font-size: 22px; cursor: pointer; color: #94a3b8; }
+    .card-modulo { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER NAVEGAÇÃO -->
+  <header>
+    <h1>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13a7 7 0 0 0 7-7 7 7 0 0 0-7 7Z"/><path d="M12 13a7 7 0 0 1-7-7 7 7 0 0 1 7 7Z"/></svg>
+      BioCiclo <span class="badge-verde">Horta Tech</span>
+    </h1>
+    <div class="header-logos">
+      <span class="badge-sesi-senai">SESI SENAI</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a id="nav-inicio" class="nav-aba active" onclick="trocarAba('inicio', this)">Início</a></li>
+        <li><a id="nav-calendario" class="nav-aba" onclick="trocarAba('calendario', this)">Calendário</a></li>
+        <li><a id="nav-cultivos" class="nav-aba" onclick="trocarAba('cultivos', this)">Cultivos Ativos</a></li>
+        <li><a id="nav-pesquisa" class="nav-aba" onclick="trocarAba('pesquisa', this)">Pesquisa de Espécies</a></li>
+        <li><a id="nav-dados" class="nav-aba" onclick="trocarAba('dados', this)">Dados</a></li>
+        <li><a id="nav-videos" class="nav-aba" onclick="trocarAba('videos', this)">Vídeos Educativos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ABA INÍCIO (HOMEPAGE DE APRESENTAÇÃO EXPANDIDA) -->
+  <div id="aba-inicio" class="aba-conteudo ativa">
+    <div class="container-full">
+      
+      <!-- HERO BANNER IMPONENTE -->
+      <div class="hero-banner">
+        <div class="hero-text">
+          <div class="hero-badges">
+            <span class="hero-tag">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Projeto Educacional SESI SENAI
+            </span>
+            <span class="hero-tag">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Automação & IoT
+            </span>
+            <span class="hero-tag">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-9"/><path d="M12 13a7 7 0 0 0 7-7 7 7 0 0 0-7 7Z"/></svg>
+              Sustentabilidade Agroecológica
+            </span>
+          </div>
+          <h2>BioCiclo — Plataforma Horta Tech</h2>
+          <p>
+            Uma plataforma integrada desenvolvida para gerenciar, automatizar e monitorar a horta comunitária e escolar do <strong>SESI SENAI</strong>. 
+            Unimos tecnologia de ponta, ciências biológicas e educação prática para transformar o cultivo de hortaliças em um ciclo eficiente e sustentável.
+          </p>
+        </div>
+
+        <div class="hero-illustration">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="85" fill="rgba(255,255,255,0.06)" />
+            <path d="M100 155 V80" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100 110 C135 75, 165 95, 155 130 C125 140, 100 120, 100 110 Z" fill="#10b981"/>
+            <path d="M100 90 C65 55, 35 75, 45 110 C75 120, 100 100, 100 90 Z" fill="#34d399"/>
+            <circle cx="100" cy="55" r="14" fill="#fbbf24"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- PILARES DA PLATAFORMA -->
+      <div class="secao-titulo">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Pilares da Plataforma BioCiclo
+      </div>
+      <div class="grid-apresentacao">
+        <div class="card-pilares">
+          <div class="icone-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Automação & IoT (2º A e 2º D)</h3>
+          <p>Sistemas automatizados de irrigação, controle de microclima e leitura contínua de sensores ambientais para garantir condições ideais ao solo e às plantas.</p>
+        </div>
+
+        <div class="card-pilares">
+          <div class="icone-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Pesquisa & Manejo (2º C)</h3>
+          <p>Catálogo agronômico das espécies, fichas técnicas científicas e acompanhamento detalhado de todas as fases de desenvolvimento do plantio à colheita.</p>
+        </div>
+
+        <div class="card-pilares">
+          <div class="icone-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>Uso Consciente da Água</h3>
+          <p>Monitoramento contínuo de reservatórios de água da chuva (cisterna), otimizando regas e reduzindo o desperdício de recursos hídricos.</p>
+        </div>
+      </div>
+
+      <!-- ATALHOS MÓDULOS -->
+      <div class="secao-titulo">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Acesso Rápido aos Módulos
+      </div>
+      <div class="grid-atalhos">
+        <div class="btn-atalho-card" onclick="irParaAba('calendario')">
+          <div class="box-icone-atalho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h4>Calendário de Cultivo</h4>
+          <span>Programe datas de plantio e colheita</span>
+        </div>
+
+        <div class="btn-atalho-card" onclick="irParaAba('cultivos')">
+          <div class="box-icone-atalho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h4>Cultivos Ativos</h4>
+          <span>Acompanhe o progresso do canteiro</span>
+        </div>
+
+        <div class="btn-atalho-card" onclick="irParaAba('pesquisa')">
+          <div class="box-icone-atalho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h4>Pesquisa de Espécies</h4>
+          <span>Fichas técnicas e solo</span>
+        </div>
+
+        <div class="btn-atalho-card" onclick="irParaAba('dados')">
+          <div class="box-icone-atalho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h4>Dados em Tempo Real</h4>
+          <span>Sensores e climatização</span>
+        </div>
+
+        <div class="btn-atalho-card" onclick="irParaAba('videos')">
+          <div class="box-icone-atalho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <h4>Vídeos Educativos</h4>
+          <span>Aulas práticas desenvolvidas</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTAINER PARA AS OUTRAS ABAS COM PAINEL LATERAL -->
+  <div class="container" id="containerComSidebar" style="display: none;">
+    <aside class="sidebar">
+      <h3>Agendamento do Cultivo</h3>
+
+      <div class="form-group">
+        <label>Espécie de Hortaliça</label>
+        <select id="selectEspecie" onchange="atualizarInterface()"></select>
+      </div>
+
+      <div class="form-group">
+        <label>Modo de Programação</label>
+        <select id="selectModo" onchange="atualizarInterface()">
+          <option value="plantio">Programar por Data de Plantio</option>
+          <option value="colheita">Programar por Data de Colheita</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label id="labelData">Data do Plantio</label>
+        <input type="date" id="inputData" onchange="atualizarInterface()">
+      </div>
+
+      <button class="btn-cadastrar" onclick="iniciarCultivoOficial()">
+        Confirmar & Registrar Plantio
+      </button>
+    </aside>
+
+    <main>
+      <!-- ABA CALENDÁRIO -->
+      <div id="aba-calendario" class="aba-conteudo">
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button class="calendar-nav-btn" onclick="mudarMes(-1)">◄ Anterior</button>
+            <h2 id="tituloMes">--</h2>
+            <div>
+              <button class="calendar-nav-btn" onclick="voltarMesAtual()">Mês Atual</button>
+              <button class="calendar-nav-btn" onclick="mudarMes(1)">Próximo ►</button>
+            </div>
+          </div>
+
+          <div class="grid-calendario">
+            <div class="dia-semana">DOM</div>
+            <div class="dia-semana">SEG</div>
+            <div class="dia-semana">TER</div>
+            <div class="dia-semana">QUA</div>
+            <div class="dia-semana">QUI</div>
+            <div class="dia-semana">SEX</div>
+            <div class="dia-semana">SÁB</div>
+          </div>
+          <div class="grid-calendario" id="diasContainer" style="margin-top: 6px;"></div>
+        </div>
+
+        <div class="yt-playlist-container">
+          <div class="yt-header">
+            <div class="yt-banner" id="ytBanner">🌱</div>
+            <div class="yt-info">
+              <h2 id="ytTitulo">HORTA DO ZERO</h2>
+              <p>por BioCiclo • Projetos 2º D (T.I.), 2º A (Automação) e 2º C (Humanas)</p>
+              <div class="yt-stats" id="ytStats">Playlist • 0 vídeos</div>
+              <button class="btn-play-all">▶ Reproduzir tudo</button>
+            </div>
+          </div>
+          <div class="yt-list" id="containerPlaylist"></div>
+        </div>
+
+        <div class="card-historico" style="margin-top: 0;">
+          <div class="card-header-flex">
+            <h3>Histórico de Agendamentos Realizados</h3>
+            <button class="calendar-nav-btn" onclick="limparHistorico()" style="color: #ef4444; font-size: 11px;">Limpar Histórico</button>
+          </div>
+          <div id="containerHistorico"></div>
+        </div>
+      </div>
+
+      <!-- ABA CULTIVOS ATIVOS -->
+      <div id="aba-cultivos" class="aba-conteudo">
+        <div class="card-modulo" style="margin-bottom: 24px;">
+          <h2>Acompanhamento dos Cultivos Plantados</h2>
+          <p style="font-size: 13px; color: #64748b;">Gerencie os canteiros, acompanhe o progresso do ciclo e registre os ajustes de manejo.</p>
+        </div>
+        
+        <div id="listaCultivosAtivos" class="cultivos-grid"></div>
+
+        <div class="card-historico">
+          <div class="card-header-flex">
+            <h3>Histórico de Cultivos Finalizados (Baixas)</h3>
+            <button class="calendar-nav-btn" onclick="limparHistoricoBaixas()" style="color: #ef4444; font-size: 11px;">Limpar Baixas</button>
+          </div>
+          <div id="containerHistoricoBaixas"></div>
+        </div>
+      </div>
+
+      <!-- ABA PESQUISA -->
+      <div id="aba-pesquisa" class="aba-conteudo">
+        <div class="card-modulo" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <h2>Pesquisa de Espécies & Necessidades</h2>
+            <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Informações agronômicas e científicas de cada cultivar. Cadastre novas espécies ou pesquisas.</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-cadastrar" onclick="abrirModalNovaEspecie()" style="width: auto; padding: 10px 18px; margin-top: 0;">+ Cadastrar Nova Hortaliça</button>
+            <button class="btn-secundario" onclick="abrirModalPesquisa()" style="width: auto; padding: 10px 18px; margin-top: 0;">+ Cadastrar / Editar Pesquisa</button>
+          </div>
+        </div>
+        <div id="listaPesquisas" class="cultivos-grid"></div>
+      </div>
+
+      <!-- ABA DADOS -->
+      <div id="aba-dados" class="aba-conteudo">
+        <div class="secao-dados-container">
+          <div class="card-expansivel">
+            <div class="cabecalho-expansivel" onclick="toggleCaixa(this)">
+              <h3>Estação Meteorológica</h3>
+              <span class="seta-icone">▼</span>
+            </div>
+            <div class="conteudo-expansivel">
+              <p style="font-size: 13px; color: #64748b; margin-top: 0;">Dados lidos em tempo real pelos sensores da horta:</p>
+              <div class="grid-sensores">
+                <div class="sensor-box"><span>Temperatura do Ar</span><strong>24.5 °C</strong></div>
+                <div class="sensor-box"><span>Umidade do Ar</span><strong>68 %</strong></div>
+                <div class="sensor-box"><span>Umidade do Solo</span><strong>42 %</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-expansivel">
+            <div class="cabecalho-expansivel" onclick="toggleCaixa(this)">
+              <h3>Câmeras Ao Vivo</h3>
+              <span class="seta-icone">▼</span>
+            </div>
+            <div class="conteudo-expansivel">
+              <p style="font-size: 13px; color: #64748b; margin-top: 0;">Transmissão ao vivo dos canteiros para acompanhamento do crescimento:</p>
+              <div style="background: #0f172a; color: white; height: 180px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">
+                🔴 Transmissão Ao Vivo (Canteiro Principal)
+              </div>
+            </div>
+          </div>
+
+          <div class="card-expansivel">
+            <div class="cabecalho-expansivel" onclick="toggleCaixa(this)">
+              <h3>Irrigação & Climatização</h3>
+              <span class="seta-icone">▼</span>
+            </div>
+            <div class="conteudo-expansivel">
+              <p style="font-size: 13px; color: #64748b; margin-top: 0;">Status de acionamento dos atuadores e bombas:</p>
+              <div class="grid-sensores">
+                <div class="sensor-box"><span>Bomba de Irrigação</span><strong style="color: #10b981;">DESLIGADA</strong></div>
+                <div class="sensor-box"><span>Solenóide Setor A</span><strong style="color: #10b981;">FECHADA</strong></div>
+                <div class="sensor-box"><span>Ventilação / Exaustor</span><strong style="color: #ef4444;">LIGADO</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-expansivel">
+            <div class="cabecalho-expansivel" onclick="toggleCaixa(this)">
+              <h3>Cisterna</h3>
+              <span class="seta-icone">▼</span>
+            </div>
+            <div class="conteudo-expansivel">
+              <p style="font-size: 13px; color: #64748b; margin-top: 0;">Monitoramento de captação e reserva de água de reuso:</p>
+              <div class="grid-sensores">
+                <div class="sensor-box"><span>Nível do Reservatório</span><strong>85 %</strong></div>
+                <div class="sensor-box"><span>Volume Estimado</span><strong>425 Litros</strong></div>
+                <div class="sensor-box"><span>Qualidade da Água</span><strong>Adequada</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA VÍDEOS -->
+      <div id="aba-videos" class="aba-conteudo">
+        <div class="card-modulo">
+          <h2>Vídeos Educativos</h2>
+          <p>Biblioteca completa de conteúdos em vídeo das turmas do 2º D, 2º A e 2º C.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAIS -->
+  <div class="modal-overlay" id="modalNovaEspecie">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Cadastrar Nova Hortaliça</h3>
+        <button class="btn-fechar" onclick="fecharModal('modalNovaEspecie')">&times;</button>
+      </div>
+      <form onsubmit="salvarNovaEspecie(event)">
+        <div class="form-group">
+          <label>Nome da Espécie</label>
+          <input type="text" id="novoNome" placeholder="Ex: Cenoura" required>
+        </div>
+        <div class="form-group">
+          <label>Ícone (Emoji / Símbolo)</label>
+          <input type="text" id="novoIcone" placeholder="Ex: 🥕" value="🌱" required>
+        </div>
+        <div class="form-group">
+          <label>Ciclo Total (dias)</label>
+          <input type="number" id="novoCiclo" placeholder="Ex: 80" required>
+        </div>
+        <button type="submit" class="btn-cadastrar">Salvar Nova Hortaliça</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalPesquisa">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Cadastrar / Editar Pesquisa Científica</h3>
+        <button class="btn-fechar" onclick="fecharModal('modalPesquisa')">&times;</button>
+      </div>
+      <form onsubmit="salvarPesquisa(event)">
+        <div class="form-group">
+          <label>Selecione a Hortaliça</label>
+          <select id="selectEspeciePesquisa" required></select>
+        </div>
+        <div class="form-group">
+          <label>Informações Científicas (Solo, Irrigação e Manejo)</label>
+          <textarea id="textoPesquisa" placeholder="Ex: Solo rico em matéria orgânica, pH entre 6.0 e 6.8..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-cadastrar">Salvar Informações da Pesquisa</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let mesNavegacao = new Date().getMonth();
+    let anoNavegacao = new Date().getFullYear();
+    let historicoAgendamentos = [];
+    let historicoBaixas = [];
+
+    const fasesProgresso = {
+      "Germinação": 15,
+      "Crescimento / Manejo": 45,
+      "Floração / Frutificação": 75,
+      "Pronta para Colheita": 100
+    };
+
+    let cultivosAtivos = [
+      {
+        id: 1,
+        nome: "Tomate",
+        icone: "🍅",
+        dataPlantio: "2026-10-01",
+        dataColheita: "2027-01-04",
+        faseAtual: "Crescimento / Manejo",
+        progressoManual: 45,
+        observacao: "Atraso leve de 2 dias no estaqueamento devido à chuva."
+      }
+    ];
+
+    const hortalicas = {
+      tomate: {
+        nome: "Tomate",
+        icone: "🍅",
+        cicloTotal: 95,
+        pesquisaInfo: "Exige solo rico em matéria orgânica, rega regular sem encharcar as folhas e suporte de madeira (estaqueamento) para os galhos.",
+        eventos: [
+          { dia: 0, nome: "Plantio 🍅" },
+          { dia: 10, nome: "Irrigação 💧" },
+          { dia: 20, nome: "Estaqueamento 🪵" },
+          { dia: 35, nome: "Desbrota ✂️" },
+          { dia: 95, nome: "Colheita 🧺" }
+        ],
+        videos: [
+          { ep: "Ep. 01", titulo: "HORTA DO ZERO: Ep. 01 - Preparo do Solo e Plantio Inicial", canal: "Eq. Emily (Tomatrix / 2º D)", tempo: "12:30", icone: "🌱" },
+          { ep: "Ep. 02", titulo: "HORTA DO ZERO: Ep. 02 - Ajuste da Rega Automática", canal: "Eq. Vyctor (Irrigação / 2º D)", tempo: "08:15", icone: "💧" },
+          { ep: "Ep. 03", titulo: "HORTA DO ZERO: Ep. 03 - Dicas de Estaqueamento", canal: "Eq. Meninos (Automação / 2º A)", tempo: "15:40", icone: "🪵" },
+          { ep: "Ep. 04", titulo: "HORTA DO ZERO: Ep. 04 - Poda e Controle de Pragas", canal: "Pesquisa Científica (2º C)", tempo: "10:20", icone: "✂️" }
+        ]
+      },
+      alface: {
+        nome: "Alface",
+        icone: "🥬",
+        cicloTotal: 50,
+        pesquisaInfo: "Necessita de solo leve, rico em nitrogênio e irrigação constante para manter o solo úmido mas drenado.",
+        eventos: [
+          { dia: 0, nome: "Plantio 🥬" },
+          { dia: 15, nome: "Adubação 🧪" },
+          { dia: 30, nome: "Inspeção 🔍" },
+          { dia: 50, nome: "Colheita 🧺" }
+        ],
+        videos: [
+          { ep: "Ep. 01", titulo: "HORTA DO ZERO: Ep. 01 - Semeadura em Canteiros", canal: "Pesquisa Científica (2º C)", tempo: "09:50", icone: "🥬" },
+          { ep: "Ep. 02", titulo: "HORTA DO ZERO: Ep. 02 - Monitoramento do Clima", canal: "Eq. Meninas (Climatização / 2º A)", tempo: "11:05", icone: "🌡️" }
+        ]
+      },
+      chicoria: {
+        nome: "Chicória",
+        icone: "🥗",
+        cicloTotal: 65,
+        pesquisaInfo: "Planta rústica que se adapta bem a vários solos, requer iluminação direta e rega espaçada.",
+        eventos: [
+          { dia: 0, nome: "Plantio 🥗" },
+          { dia: 20, nome: "Rega 💧" },
+          { dia: 45, nome: "Amarração 🧵" },
+          { dia: 65, nome: "Colheita 🧺" }
+        ],
+        videos: [
+          { ep: "Ep. 01", titulo: "HORTA DO ZERO: Ep. 01 - Manejo e Cuidados", canal: "Pesquisa Científica (2º C)", tempo: "07:40", icone: "🥗" }
+        ]
+      }
+    };
+
+    document.getElementById('inputData').valueAsDate = new Date();
+
+    function carregarSelectEspecies() {
+      const select = document.getElementById('selectEspecie');
+      const selectPesquisa = document.getElementById('selectEspeciePesquisa');
+      
+      select.innerHTML = '';
+      selectPesquisa.innerHTML = '';
+
+      for (let chave in hortalicas) {
+        let opt1 = document.createElement('option');
+        opt1.value = chave;
+        opt1.textContent = `${hortalicas[chave].nome} ${hortalicas[chave].icone}`;
+        select.appendChild(opt1);
+
+        let opt2 = document.createElement('option');
+        opt2.value = chave;
+        opt2.textContent = `${hortalicas[chave].nome} ${hortalicas[chave].icone}`;
+        selectPesquisa.appendChild(opt2);
+      }
+    }
+
+    function trocarAba(nomeAba, el) {
+      document.querySelectorAll('.aba-conteudo').forEach(div => div.classList.remove('ativa'));
+      document.querySelectorAll('.nav-aba').forEach(a => a.classList.remove('active'));
+      
+      document.getElementById('aba-' + nomeAba).classList.add('ativa');
+      if (el) el.classList.add('active');
+
+      const containerComSidebar = document.getElementById('containerComSidebar');
+      if (nomeAba === 'inicio') {
+        containerComSidebar.style.display = 'none';
+      } else {
+        containerComSidebar.style.display = 'grid';
+      }
+
+      if (nomeAba === 'cultivos') renderizarCultivosAtivos();
+      if (nomeAba === 'pesquisa') renderizarPesquisas();
+      if (nomeAba === 'calendario') atualizarInterface();
+    }
+
+    function irParaAba(nomeAba) {
+      const elNav = document.getElementById('nav-' + nomeAba);
+      trocarAba(nomeAba, elNav);
+    }
+
+    function toggleCaixa(elementoCabecalho) {
+      const card = elementoCabecalho.parentElement;
+      card.classList.toggle('aberto');
+    }
+
+    function mudarMes(delta) {
+      mesNavegacao += delta;
+      if (mesNavegacao > 11) { mesNavegacao = 0; anoNavegacao++; }
+      else if (mesNavegacao < 0) { mesNavegacao = 11; anoNavegacao--; }
+      atualizarInterface();
+    }
+
+    function voltarMesAtual() {
+      mesNavegacao = new Date().getMonth();
+      anoNavegacao = new Date().getFullYear();
+      atualizarInterface();
+    }
+
+    function atualizarInterface() {
+      const chave = document.getElementById('selectEspecie').value;
+      const modo = document.getElementById('selectModo').value;
+      const dataSelecionada = new Date(document.getElementById('inputData').value);
+      const planta = hortalicas[chave];
+
+      if (!planta) return;
+
+      document.getElementById('labelData').textContent = modo === 'plantio' ? 'Data do Plantio' : 'Data Desejada da Colheita';
+
+      let dataPlantioCalculada = new Date(dataSelecionada);
+      if (modo === 'colheita') {
+        dataPlantioCalculada.setDate(dataPlantioCalculada.getDate() - planta.cicloTotal);
+      }
+
+      const containerDias = document.getElementById('diasContainer');
+      containerDias.innerHTML = '';
+
+      const dataRef = new Date(anoNavegacao, mesNavegacao, 1);
+      document.getElementById('tituloMes').textContent = dataRef.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+
+      const primeiroDiaSemana = dataRef.getDay();
+      const totalDiasMes = new Date(anoNavegacao, mesNavegacao + 1, 0).getDate();
+      const hoje = new Date();
+
+      for (let i = 0; i < primeiroDiaSemana; i++) {
+        const celulaVazia = document.createElement('div');
+        celulaVazia.className = 'celula-dia';
+        celulaVazia.style.opacity = '0.2';
+        containerDias.appendChild(celulaVazia);
+      }
+
+      for (let dia = 1; dia <= totalDiasMes; dia++) {
+        const celula = document.createElement('div');
+        celula.className = 'celula-dia';
+
+        const dataAtualGrid = new Date(anoNavegacao, mesNavegacao, dia);
+
+        if (hoje.toDateString() === dataAtualGrid.toDateString()) {
+          celula.classList.add('hoje');
+        }
+
+        celula.innerHTML = `<span class="numero-dia">${dia}</span>`;
+
+        planta.eventos.forEach(ev => {
+          let dataEv = new Date(dataPlantioCalculada);
+          dataEv.setDate(dataEv.getDate() + ev.dia + 1);
+
+          if (dataEv.toDateString() === dataAtualGrid.toDateString()) {
+            celula.innerHTML += `<div class="evento-tag">${ev.nome}</div>`;
+          }
+        });
+
+        containerDias.appendChild(celula);
+      }
+
+      document.getElementById('ytBanner').textContent = planta.icone;
+      document.getElementById('ytTitulo').textContent = `HORTA DO ZERO: ${planta.nome.toUpperCase()}`;
+      document.getElementById('ytStats').textContent = `Playlist • ${planta.videos.length} vídeos`;
+
+      const containerPlaylist = document.getElementById('containerPlaylist');
+      containerPlaylist.innerHTML = '';
+
+      planta.videos.forEach(v => {
+        const itemHTML = `
+          <div class="yt-item">
+            <div class="yt-thumb">
+              ${v.icone}
+              <span class="yt-duration">${v.tempo}</span>
+            </div>
+            <div class="yt-details">
+              <h4>${v.titulo}</h4>
+              <p>${v.canal}</p>
+            </div>
+          </div>
+        `;
+        containerPlaylist.innerHTML += itemHTML;
+      });
+
+      adicionarAoHistorico(planta.nome, dataPlantioCalculada, modo);
+    }
+
+    function iniciarCultivoOficial() {
+      const chave = document.getElementById('selectEspecie').value;
+      const planta = hortalicas[chave];
+      const dataSelecionada = new Date(document.getElementById('inputData').value);
+      
+      let dataPlantio = new Date(dataSelecionada);
+      let dataColheita = new Date(dataPlantio);
+      dataColheita.setDate(dataColheita.getDate() + planta.cicloTotal);
+
+      const novoCultivo = {
+        id: Date.now(),
+        nome: planta.nome,
+        icone: planta.icone,
+        dataPlantio: dataPlantio.toISOString().split('T')[0],
+        dataColheita: dataColheita.toISOString().split('T')[0],
+        faseAtual: "Germinação",
+        progressoManual: 15,
+        observacao: "Nenhum imprevisto registrado."
+      };
+
+      cultivosAtivos.push(novoCultivo);
+      renderizarCultivosAtivos();
+      alert(`✅ ${planta.nome} confirmado e registrado nos Cultivos Ativos!`);
+    }
+
+    function renderizarCultivosAtivos() {
+      const container = document.getElementById('listaCultivosAtivos');
+      container.innerHTML = '';
+
+      if (cultivosAtivos.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; color: #64748b; text-align: center;">Nenhum cultivo ativo no momento. Confirme um plantio no painel lateral!</p>`;
+      } else {
+        cultivosAtivos.forEach(c => {
+          const card = document.createElement('div');
+          card.className = 'card-cultivo-ativo';
+          card.innerHTML = `
+            <div>
+              <div class="cultivo-header">
+                <div class="cultivo-icone">${c.icone}</div>
+                <div class="cultivo-info">
+                  <h3>${c.nome}</h3>
+                  <span>Plantado em: ${c.dataPlantio}</span>
+                </div>
+              </div>
+              <div class="cultivo-detalhes">
+                <p>📅 Previsão Colheita: <strong>${c.dataColheita}</strong></p>
+                
+                <div style="margin: 12px 0;">
+                  <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; font-weight: 600;">
+                    <span>Progresso do Ciclo:</span>
+                    <strong id="progressoTexto-${c.id}">${c.progressoManual}%</strong>
+                  </div>
+                  <div style="background: #e2e8f0; border-radius: 6px; height: 10px; width: 100%; overflow: hidden;">
+                    <div id="progressoBarra-${c.id}" style="background: linear-gradient(90deg, #10b981 0%, #059669 100%); width: ${c.progressoManual}%; height: 100%; transition: width 0.3s ease;"></div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 10px;">
+                  <label>Fase do Desenvolvimento:</label>
+                  <select id="selectFase-${c.id}" onchange="atualizarFaseEProgresso(${c.id}, this.value)">
+                    <option value="Germinação" ${c.faseAtual === 'Germinação' ? 'selected' : ''}>Germinação (15%)</option>
+                    <option value="Crescimento / Manejo" ${c.faseAtual === 'Crescimento / Manejo' ? 'selected' : ''}>Crescimento / Manejo (45%)</option>
+                    <option value="Floração / Frutificação" ${c.faseAtual === 'Floração / Frutificação' ? 'selected' : ''}>Floração / Frutificação (75%)</option>
+                    <option value="Pronta para Colheita" ${c.faseAtual === 'Pronta para Colheita' ? 'selected' : ''}>Pronta para Colheita (100%)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 8px;">
+                  <label>Registrar Alteração / Manejo (ex: Atraso):</label>
+                  <input type="text" id="obsInput-${c.id}" value="${c.observacao}" placeholder="Ex: Atraso no estaqueamento...">
+                </div>
+              </div>
+            </div>
+            <div>
+              <button class="btn-atualizar" onclick="salvarAlteracoesCultivo(${c.id})">Atualizar Cultivo</button>
+              <button class="btn-dar-baixa" onclick="darBaixaCultivo(${c.id})">Dar Baixa (Finalizar)</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      renderizarHistoricoBaixas();
+    }
+
+    function atualizarFaseEProgresso(id, novaFase) {
+      const cultivo = cultivosAtivos.find(item => item.id === id);
+      if (cultivo) {
+        cultivo.faseAtual = novaFase;
+        cultivo.progressoManual = fasesProgresso[novaFase] || 0;
+        
+        const barra = document.getElementById(`progressoBarra-${id}`);
+        const texto = document.getElementById(`progressoTexto-${id}`);
+        
+        if (barra && texto) {
+          barra.style.width = `${cultivo.progressoManual}%`;
+          texto.textContent = `${cultivo.progressoManual}%`;
+        }
+      }
+    }
+
+    function salvarAlteracoesCultivo(id) {
+      const cultivo = cultivosAtivos.find(item => item.id === id);
+      if (cultivo) {
+        const obsInput = document.getElementById(`obsInput-${id}`);
+        if (obsInput) {
+          cultivo.observacao = obsInput.value;
+        }
+        alert(`✅ Cultivo de "${cultivo.nome}" atualizado com sucesso!`);
+      }
+    }
+
+    function darBaixaCultivo(id) {
+      const cultivo = cultivosAtivos.find(item => item.id === id);
+      if (cultivo && confirm(`Tem certeza que deseja dar baixa e finalizar o cultivo de ${cultivo.nome}?`)) {
+        const obsInput = document.getElementById(`obsInput-${id}`);
+        if (obsInput) cultivo.observacao = obsInput.value;
+
+        const dataAtualStr = new Date().toLocaleDateString('pt-BR');
+        
+        historicoBaixas.unshift({
+          id: cultivo.id,
+          nome: cultivo.nome,
+          icone: cultivo.icone,
+          dataPlantio: cultivo.dataPlantio,
+          dataColheita: cultivo.dataColheita,
+          dataBaixa: dataAtualStr,
+          faseFinal: cultivo.faseAtual,
+          progressoManual: cultivo.progressoManual,
+          observacao: cultivo.observacao
+        });
+
+        cultivosAtivos = cultivosAtivos.filter(item => item.id !== id);
+        renderizarCultivosAtivos();
+      }
+    }
+
+    function desfazerBaixa(id) {
+      const itemBaixa = historicoBaixas.find(b => b.id === id);
+      if (itemBaixa) {
+        cultivosAtivos.push({
+          id: itemBaixa.id,
+          nome: itemBaixa.nome,
+          icone: itemBaixa.icone,
+          dataPlantio: itemBaixa.dataPlantio,
+          dataColheita: itemBaixa.dataColheita,
+          faseAtual: itemBaixa.faseFinal,
+          progressoManual: itemBaixa.progressoManual,
+          observacao: itemBaixa.observacao
+        });
+
+        historicoBaixas = historicoBaixas.filter(b => b.id !== id);
+        renderizarCultivosAtivos();
+        alert(`↩️ Cultivo de "${itemBaixa.nome}" restaurado com sucesso!`);
+      }
+    }
+
+    function renderizarHistoricoBaixas() {
+      const container = document.getElementById('containerHistoricoBaixas');
+      container.innerHTML = '';
+
+      if (historicoBaixas.length === 0) {
+        container.innerHTML = '<p style="font-size: 12px; color: #64748b; margin: 5px 0;">Nenhum cultivo finalizado até o momento.</p>';
+        return;
+      }
+
+      historicoBaixas.forEach(b => {
+        container.innerHTML += `
+          <div class="item-historico">
+            <div>
+              <span>${b.icone} <strong>${b.nome}</strong> — Plantado em: ${b.dataPlantio} | Baixa em: <strong>${b.dataBaixa}</strong> (${b.faseFinal})</span>
+              <br><span style="font-size: 11px; color: #64748b;">Observação: ${b.observacao}</span>
+            </div>
+            <button class="calendar-nav-btn" onclick="desfazerBaixa(${b.id})" style="background-color: #e2e8f0; color: #16472b; font-weight: bold; padding: 6px 12px; font-size: 11px;">Desfazer</button>
+          </div>
+        `;
+      });
+    }
+
+    function limparHistoricoBaixas() {
+      historicoBaixas = [];
+      renderizarHistoricoBaixas();
+    }
+
+    function renderizarPesquisas() {
+      const container = document.getElementById('listaPesquisas');
+      container.innerHTML = '';
+
+      for (let chave in hortalicas) {
+        const item = hortalicas[chave];
+        const card = document.createElement('div');
+        card.className = 'card-cultivo-ativo';
+        card.innerHTML = `
+          <div>
+            <div class="cultivo-header">
+              <div class="cultivo-icone">${item.icone}</div>
+              <div class="cultivo-info">
+                <h3>${item.nome}</h3>
+                <span>Ciclo Total: ${item.cicloTotal} dias</span>
+              </div>
+            </div>
+            <div class="cultivo-detalhes">
+              <p><strong>Pesquisa Científica & Rega:</strong></p>
+              <p style="font-size: 12px; color: #64748b; line-height: 1.5;">${item.pesquisaInfo || "Nenhuma pesquisa cadastrada."}</p>
+            </div>
+          </div>
+          <button class="btn-dar-baixa" style="background-color: #ef4444; margin-top: 12px;" onclick="excluirPesquisa('${chave}')">Excluir Pesquisa</button>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function excluirPesquisa(chave) {
+      if (confirm(`Tem certeza que deseja excluir a pesquisa da espécie ${hortalicas[chave].nome}?`)) {
+        delete hortalicas[chave];
+        carregarSelectEspecies();
+        atualizarInterface();
+        renderizarPesquisas();
+      }
+    }
+
+    function adicionarAoHistorico(nomePlanta, dataPlantio, modo) {
+      const dataStr = dataPlantio.toLocaleDateString('pt-BR');
+      const itemTexto = `${nomePlanta} - Agendado via ${modo.toUpperCase()} (Início em ${dataStr})`;
+
+      if (!historicoAgendamentos.includes(itemTexto)) {
+        historicoAgendamentos.unshift(itemTexto);
+        if (historicoAgendamentos.length > 5) historicoAgendamentos.pop();
+      }
+
+      const containerHist = document.getElementById('containerHistorico');
+      containerHist.innerHTML = '';
+      historicoAgendamentos.forEach(item => {
+        containerHist.innerHTML += `<div class="item-historico"><span>${item}</span> <span style="color: #10b981; font-weight: bold;">Ativo</span></div>`;
+      });
+    }
+
+    function limparHistorico() {
+      historicoAgendamentos = [];
+      const containerHist = document.getElementById('containerHistorico');
+      containerHist.innerHTML = '<p style="font-size: 12px; color: #64748b; margin: 5px 0;">Histórico limpo.</p>';
+    }
+
+    function abrirModalNovaEspecie() { document.getElementById('modalNovaEspecie').style.display = 'flex'; }
+    function abrirModalPesquisa() { document.getElementById('modalPesquisa').style.display = 'flex'; }
+    function fecharModal(idModal) { document.getElementById(idModal).style.display = 'none'; }
+
+    function salvarNovaEspecie(e) {
+      e.preventDefault();
+      const nome = document.getElementById('novoNome').value;
+      const chave = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const icone = document.getElementById('novoIcone').value;
+      const ciclo = parseInt(document.getElementById('novoCiclo').value);
+
+      hortalicas[chave] = {
+        nome: nome,
+        icone: icone,
+        cicloTotal: ciclo,
+        pesquisaInfo: "Pesquisa em andamento...",
+        eventos: [
+          { dia: 0, nome: `Plantio ${icone}` },
+          { dia: Math.round(ciclo / 2), nome: "Manejo" },
+          { dia: ciclo, nome: "Colheita" }
+        ],
+        videos: [
+          { ep: "Ep. 01", titulo: `HORTA DO ZERO: Ep. 01 - Cultivo de ${nome}`, canal: "Pesquisa Científica (2º C)", tempo: "08:00", icone: icone }
+        ]
+      };
+
+      carregarSelectEspecies();
+      document.getElementById('selectEspecie').value = chave;
+      atualizarInterface();
+      renderizarPesquisas();
+      fecharModal('modalNovaEspecie');
+      document.getElementById('novoNome').value = '';
+      alert(`✅ Nova hortaliça "${nome}" cadastrada com sucesso!`);
+    }
+
+    function salvarPesquisa(e) {
+      e.preventDefault();
+      const chave = document.getElementById('selectEspeciePesquisa').value;
+      const texto = document.getElementById('textoPesquisa').value;
+
+      if (hortalicas[chave]) {
+        hortalicas[chave].pesquisaInfo = texto;
+        renderizarPesquisas();
+        fecharModal('modalPesquisa');
+        document.getElementById('textoPesquisa').value = '';
+        alert(`✅ Pesquisa de "${hortalicas[chave].nome}" atualizada com sucesso!`);
+      }
+    }
+
+    carregarSelectEspecies();
+    atualizarInterface();
+  </script>
+</body>
+</html>
